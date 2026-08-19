@@ -122,7 +122,7 @@ export const ComparePage: React.FC = () => {
       </div>
 
       {/* -------------------- INTERACTIVE LIVE COMPARISON TOOL -------------------- */}
-      <div className="bg-white dark:bg-[#0b121e] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8 relative overflow-hidden">
+      <div className="bg-white dark:bg-[#0b121e] border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
         {/* Glow backdrop */}
         <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -164,7 +164,7 @@ export const ComparePage: React.FC = () => {
 
           <div>
             <label className="block text-xs font-extrabold uppercase text-slate-500 dark:text-slate-400 mb-1">
-              Quick Preset Amounts
+              Quick Presets
             </label>
             <div className="flex gap-1.5">
               {[300, 1000, 3000, 5000].map(amt => (
@@ -185,13 +185,13 @@ export const ComparePage: React.FC = () => {
         </div>
 
         {/* Dynamic Match Winner Verdict Banner */}
-        <div className="bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/40 p-5 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-500/40 p-4 sm:p-5 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-2xl bg-emerald-500 text-slate-950 font-black flex items-center justify-center text-xl shrink-0 shadow-md">
               🏆
             </div>
             <div>
-              <div className="font-black text-slate-900 dark:text-white text-base">
+              <div className="font-black text-slate-900 dark:text-white text-sm sm:text-base">
                 Winner: {winnerObj.name} (Delivers +₹{diffINR.toLocaleString()} More)
               </div>
               <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
@@ -212,16 +212,119 @@ export const ComparePage: React.FC = () => {
             href={winnerObj.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5"
+            className="w-full md:w-auto px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition-all hover:scale-105 cursor-pointer text-center flex items-center justify-center gap-1.5"
           >
             <span>Send Money via {winnerObj.name}</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
 
-        {/* Practical Side-by-Side Comparison Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border-collapse min-w-[650px]">
+        {/* MOBILE CARD STACK VIEW (< 768px) - 100% Responsive, Zero Horizontal Overflow */}
+        <div className="block md:hidden space-y-4">
+          {/* PROVIDER A MOBILE CARD */}
+          <div className={`p-5 rounded-3xl border ${
+            isAWinner
+              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-500/60 shadow-lg'
+              : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+          }`}>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <img src={providerAObj.logo} alt={providerAObj.name} className="w-8 h-8 rounded-xl object-contain" />
+                <span className="font-extrabold text-sm text-slate-900 dark:text-white">{providerAObj.name}</span>
+              </div>
+              {isAWinner && (
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
+                  🏆 WINNER (+₹{diffINR.toLocaleString()})
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2 text-xs border-y border-slate-200 dark:border-slate-800 py-3">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Recipient Receives:</span>
+                <span className="font-black text-emerald-600 dark:text-emerald-400 text-base">₹{quoteA.inrReceived.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Exchange Rate:</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{quoteA.effectiveRate.toFixed(4)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Transfer Fee:</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200">{quoteA.totalFeeUSD === 0 ? 'Free ($0)' : `$${quoteA.totalFeeUSD.toFixed(2)}`}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Delivery Speed:</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">{quoteA.deliverySpeed}</span>
+              </div>
+            </div>
+
+            <a
+              href={providerAObj.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>Visit {providerAObj.name}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="text-center font-black text-xs text-slate-400 uppercase tracking-widest">
+            — VS —
+          </div>
+
+          {/* PROVIDER B MOBILE CARD */}
+          <div className={`p-5 rounded-3xl border ${
+            !isAWinner
+              ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-500/60 shadow-lg'
+              : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+          }`}>
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <img src={providerBObj.logo} alt={providerBObj.name} className="w-8 h-8 rounded-xl object-contain" />
+                <span className="font-extrabold text-sm text-slate-900 dark:text-white">{providerBObj.name}</span>
+              </div>
+              {!isAWinner && (
+                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">
+                  🏆 WINNER (+₹{diffINR.toLocaleString()})
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-2 text-xs border-y border-slate-200 dark:border-slate-800 py-3">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Recipient Receives:</span>
+                <span className="font-black text-emerald-600 dark:text-emerald-400 text-base">₹{quoteB.inrReceived.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Exchange Rate:</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{quoteB.effectiveRate.toFixed(4)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Transfer Fee:</span>
+                <span className="font-bold text-slate-800 dark:text-slate-200">{quoteB.totalFeeUSD === 0 ? 'Free ($0)' : `$${quoteB.totalFeeUSD.toFixed(2)}`}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Delivery Speed:</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">{quoteB.deliverySpeed}</span>
+              </div>
+            </div>
+
+            <a
+              href={providerBObj.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 w-full py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5"
+            >
+              <span>Visit {providerBObj.name}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* TABLE VIEW FOR TABLETS & DESKTOPS (>= 768px) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-left text-xs border-collapse">
             <thead>
               <tr className="bg-slate-100 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
                 <th className="py-3.5 px-4 w-1/3">FEATURE / METRIC</th>
