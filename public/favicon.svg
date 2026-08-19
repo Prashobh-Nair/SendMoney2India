@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  
+  <!-- Rounded Base Background -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  
+  <!-- Brand Monogram 'S' & Forward Currency Motion Arrow -->
+  <path d="M 320 160 C 320 130, 290 110, 256 110 C 210 110, 180 135, 180 175 C 180 240, 332 230, 332 315 C 332 365, 290 398, 240 398 C 190 398, 155 365, 150 325" 
+        fill="none" 
+        stroke="#ffffff" 
+        stroke-width="52" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+
+  <!-- Forward Accent Arrow Dot -->
+  <circle cx="340" cy="160" r="24" fill="#ffffff" />
+</svg>
