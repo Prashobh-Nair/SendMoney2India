@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -28,7 +28,7 @@ const ScrollToTop: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <HashRouter>
         <ScrollToTop />
         <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-emerald-500 selection:text-slate-950 transition-colors duration-200">
           {/* Sticky Navbar Header Container */}
@@ -61,7 +61,7 @@ export const App: React.FC = () => {
 
           <Footer />
         </div>
-      </BrowserRouter>
+      </HashRouter>
     </AppProvider>
   );
 };
